@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <!-- A-Frame core library -->
+        <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+
+        <!-- Load AR.js library for A-Frame -->
+        <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+        <!-- Look-at component -->
+        <script src="https://unpkg.com/aframe-look-at-component@0.8.0/dist/aframe-look-at-component.min.js"></script>
+    </head>
+    <body>
+        <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+            <a-marker preset="kanji">
+                <a-entity rotation="-90 0 0">
+                    <a-entity
+                        id="waterRunestone"
+                        gltf-model="assets/water/water-runestone.glb"
+                        rotation="0 -90 0"
+                        scale="1 1 1"
+                        class="clickable">
+                        <!-- "Tap to Start" prompt -->
+                        <a-image
+                            id="tapToStart2"
+                            src="assets/tap-to-start.svg"
+                            position="0 1.5 0"
+                            width="1"
+                            height="1"
+                            look-at="[camera]"></a-image>
+                    </a-entity>
+                </a-entity>
+            </a-marker>
+
+            <a-entity camera cursor="fuse: false; rayOrigin: mouse" raycaster="objects: .clickable"></a-entity>
+        </a-scene>
+
+        <!-- HTML audio element for the guardian's theme music -->
+        <audio id="waterGuardianAudio" src="assets/water/water-guardian-theme.mp3" preload="auto"></audio>
+
+        <script>
+            // Wait for the A-Frame scene to finish loading
+            document.querySelector("a-scene").addEventListener("loaded", function () {
+                // Get references to the model, tap image, and audio elements
+                const waterRunestone = document.querySelector("#waterRunestone");
+                const waterTapImage = waterRunestone.querySelector("#tapToStart2");
+                const waterSound = document.querySelector("#waterGuardianAudio");
+
+                // Add a click event listener to the model
+                waterRunestone.addEventListener("click", (e) => {
+                    // Swap the runestone model with the guardian model
+                    waterRunestone.setAttribute("gltf-model", "assets/water/water-guardian.glb");
+                    waterRunestone.setAttribute("scale", "3 3 3");
+                    waterRunestone.setAttribute("animation-mixer", "");
+                    waterRunestone.setAttribute("rotation", "0 0 0");
+
+                    // Hide the "Tap to Start" prompt
+                    waterTapImage.setAttribute("visible", "false");
+
+                    // Play the guardian's theme music
+                    waterSound.play();
+                });
+            });
+        </script>
+    </body>
+</html>
