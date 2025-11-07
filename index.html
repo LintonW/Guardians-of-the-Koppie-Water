@@ -3,7 +3,8 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Document</title>
+        <title>Water Guardian</title>
+
         <!-- A-Frame core library -->
         <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 
@@ -12,6 +13,42 @@
 
         <!-- Look-at component -->
         <script src="https://unpkg.com/aframe-look-at-component@0.8.0/dist/aframe-look-at-component.min.js"></script>
+
+        <style>
+            body {
+                margin: 0;
+                overflow: hidden;
+                font-family: Arial, sans-serif;
+            }
+
+            /* Dialogue box styling */
+            #dialogueBox {
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+                right: 20px;
+                background: rgba(0, 0, 0, 0.85);
+                color: white;
+                border-radius: 20px;
+                padding: 15px 20px;
+                font-size: 15px;
+                line-height: 1.4;
+                display: none;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            }
+
+            #dialogueBox strong {
+                display: block;
+                font-size: 13px;
+                color: #ccc;
+                font-style: italic;
+                margin-bottom: 5px;
+            }
+
+            .highlight {
+                color: #0f2671;
+            }
+        </style>
     </head>
     <body>
         <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
@@ -41,6 +78,12 @@
         <!-- HTML audio element for the guardian's theme music -->
         <audio id="waterGuardianAudio" src="assets/water/water-guardian-theme.mp3" preload="auto"></audio>
 
+        <!-- Dialogue box -->
+        <div id="dialogueBox">
+            <strong>Water Guardian</strong>
+            <span id="dialogueText"></span>
+        </div>
+
         <script>
             // Wait for the A-Frame scene to finish loading
             document.querySelector("a-scene").addEventListener("loaded", function () {
@@ -48,6 +91,17 @@
                 const waterRunestone = document.querySelector("#waterRunestone");
                 const waterTapImage = waterRunestone.querySelector("#tapToStart2");
                 const waterSound = document.querySelector("#waterGuardianAudio");
+                const dialogueBox = document.querySelector("#dialogueBox");
+                const dialogueText = document.querySelector("#dialogueText");
+
+                // Dialogue lines
+                const dialogues = [
+                    "The <span class='highlight'>machines</span> came and covered this place in dust.",
+                    "However, another had heard our <span class='highlight'>call</span>.",
+                    "Now, I ask you to <span class='highlight'>listen</span>. The land still weeps beneath the surface.",
+                    "<span class='highlight'>Help</span> where you can, and carry my fragment forward.",
+                    "Follow the sound of the wind and <span class='highlight'>seek</span> the flame that still burns.",
+                ];
 
                 // Add a click event listener to the model
                 waterRunestone.addEventListener("click", (e) => {
@@ -62,6 +116,21 @@
 
                     // Play the guardian's theme music
                     waterSound.play();
+
+                    // Start dialogue
+                    dialogueBox.style.display = "block";
+                    let i = 0;
+                    dialogueText.innerHTML = dialogues[i];
+                    i++;
+
+                    const interval = setInterval(() => {
+                        if (i < dialogues.length) {
+                            dialogueText.innerHTML = dialogues[i];
+                            i++;
+                        } else {
+                            clearInterval(interval);
+                        }
+                    }, 5000); // Change every 5 seconds
                 });
             });
         </script>
